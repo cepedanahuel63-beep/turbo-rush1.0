@@ -1,0 +1,20 @@
+TURBO RUSH - PROYECTO PARA GENERAR EL APK
+=========================================
+
+OPCION A (la mas facil, sin instalar nada): GitHub
+1. Crea una cuenta gratis en github.com y un repositorio nuevo.
+2. Sube TODO el contenido de esta carpeta (incluida la carpeta oculta .github).
+3. Entra en la pestana "Actions" > "Crear APK" > "Run workflow".
+4. Espera unos 5 minutos, abre la ejecucion terminada y descarga
+   "turbo-rush-apk" (dentro esta app-debug.apk).
+5. Pasa el APK al celular, abrelo y acepta "instalar apps de origen desconocido".
+
+OPCION B: en tu computadora (necesita Node 20+, Java 17 y Android Studio)
+1. npm install
+2. npx cap add android
+3. npx cap sync android
+4. cd android && ./gradlew assembleDebug
+5. El APK queda en android/app/build/outputs/apk/debug/app-debug.apk
+
+El juego esta en www/index.html. Si lo modificas, repite "npx cap sync android".
+Para publicar en Google Play hace falta un APK/AAB firmado (build release).
